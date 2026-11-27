@@ -31,6 +31,10 @@ jobs:
 
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
+        env:
+          # kokoro-js pulls onnxruntime-node. On Linux its postinstall looks for
+          # a CUDA build that GitHub no longer hosts. The site build does not use it.
+          ONNXRUNTIME_NODE_INSTALL_CUDA: skip
 
       - name: Generate static site
         run: pnpm exec nuxt build --preset github_pages
